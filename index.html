@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Policy change annotation</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2430;--mut:#5d6877;--line:#d6dbe2;--acc:#1f4e8c;--accbg:#e4edf9;--warn:#8a5a00;--warnbg:#fff6df;--bad:#a3341f;--good:#2a8a4a}
+@media(prefers-color-scheme:dark){:root{--bg:#14181e;--card:#1c222b;--ink:#e6e9ee;--mut:#9aa5b4;--line:#323b47;--acc:#7eb0f0;--accbg:#22344d;--warn:#e8c06a;--warnbg:#2f2a1a;--bad:#f08a76;--good:#6cc58a}}
+*{box-sizing:border-box}body{margin:0;font:15px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header h1{font-size:16px;margin:0 8px 0 0}.mut{color:var(--mut);font-size:13px}.sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:6px;padding:5px 10px}.btn:hover{border-color:var(--acc)}.btn.pri{background:var(--acc);color:#fff;border-color:var(--acc)}
+#login{max-width:560px;margin:8vh auto;padding:24px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#login h1{margin-top:0}#login input{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);margin:6px 0 12px}
+#layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 50px)}
+#side{border-right:1px solid var(--line);overflow:auto;max-height:calc(100vh - 50px);position:sticky;top:50px;background:var(--card)}
+#main{padding:16px 22px;max-width:1200px}
+@media(max-width:860px){#layout{grid-template-columns:1fr}#side{position:static;max-height:34vh;border-right:0;border-bottom:1px solid var(--line)}#main{padding:12px}}
+.gh{position:sticky;top:0;background:var(--bg);padding:4px 12px;font-weight:600;font-size:12px;border-bottom:1px solid var(--line)}
+.li{padding:6px 12px;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px;display:grid;grid-template-columns:14px 1fr;gap:8px}.li:hover{background:var(--accbg)}.li.cur{background:var(--accbg);font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--mut);margin-top:6px}.dot.part{background:#e6a100;border-color:#e6a100}.dot.done{background:var(--good);border-color:var(--good)}
+.li small{display:block;color:var(--mut);font-weight:400}
+h2{margin:0 0 2px;font-size:20px}.tag{display:inline-block;background:var(--accbg);border-radius:4px;padding:0 7px;font-size:12px;margin-right:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0}
+.card h3{margin:0 0 8px;font-size:15px}.fld{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}.fld b{width:128px;flex:none}
+.tabs{display:flex;gap:4px}.tab{border:1px solid var(--line);background:var(--card);border-radius:5px;padding:4px 12px;font-size:14px}.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.opts{display:inline-flex;gap:5px;flex-wrap:wrap}.opt{border:1px solid var(--line);background:var(--card);border-radius:5px;padding:3px 11px;font-size:14px}.opt.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
+.hint{font-size:12.5px;color:var(--warn);background:var(--warnbg);border-radius:4px;padding:2px 8px}
+.chg{border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:10px 0;background:var(--card)}.chg.notreal{opacity:.6}
+.chg h4{margin:0 0 6px;font-size:14px}.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.ba,.two{grid-template-columns:1fr}}
+.ba .l{color:var(--bad);font-weight:600;font-size:12.5px}.ba .r{color:var(--good);font-weight:600;font-size:12.5px}
+details{margin:6px 0}summary{cursor:pointer;color:var(--acc);font-size:13px}
+.ev{font-size:12.5px;background:var(--bg);border-radius:5px;padding:4px 8px;max-height:180px;overflow:auto;margin-top:4px}.ev .ln{margin:3px 0}.ev .ctx{color:var(--mut);font-size:11.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.txt{font-size:13px;max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:6px 8px;background:var(--card)}
+.txt .ln{padding:1px 4px;border-radius:3px}.txt .cit{background:var(--warnbg)}.txt .h2{font-weight:700;font-size:14px;margin-top:6px}.txt .h3{font-weight:600;margin-top:4px}.txt .h4{font-style:italic}
+.id{color:var(--mut);font-size:11px;margin-right:5px}sup{color:var(--warn);font-size:10px}
+textarea{width:100%;height:70px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+label.chk{font-size:13px;display:inline-flex;gap:6px;align-items:center}
+#guide{display:none;background:var(--card);border-bottom:1px solid var(--line);padding:12px 22px;font-size:13.5px}#guide.on{display:block}#guide h3{margin:8px 0 2px;font-size:14px}#guide p{margin:2px 0}
+.nav{display:flex;gap:8px;margin:14px 0 40px;flex-wrap:wrap}
+.note{margin-top:20px}
+</style></head><body>
+<div id="app"></div>
+<script src="config.js"></script>
+<script>
+(function(){
+const C=window.CONFIG,P='annsite:'+C.id+':';
+const $=(s,r)=>(r||document).querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const mem={},store={get(k){try{return localStorage.getItem(k)}catch(e){return mem[k]===undefined?null:mem[k]}},set(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}};
+const norm=n=>n.trim().replace(/\s+/g,' ').toLowerCase();
+const CATF=['order','coverage','restrictiveness'];
+const OPT={
+  order:[['0','0'],['1','1'],['2','2'],['3','3'],['none','No order']],
+  coverage:[['expands','expands'],['narrows','narrows'],['mixed','mixed'],['none','none']],
+  restrictiveness:[['tighter','tighter'],['looser','looser'],['mixed','mixed'],['none','none']],
+  chcoverage:[['expands','expands'],['narrows','narrows'],['none','none']],
+  chrestrictiveness:[['tighter','tighter'],['looser','looser'],['none','none']]};
+const LAB={order:'Order',coverage:'Coverage',restrictiveness:'Restrictiveness'};
+let me=store.get(P+'name')||'',IDX=[],MAP={},ANS={},QUEUE=[],cur=null,SET='',DETCACHE={};
+const app=$('#app');
+
+// ---------- storage and sending ----------
+const akey=()=>P+'ans:'+norm(me),qkey=()=>P+'queue:'+norm(me);
+function loadMine(){try{ANS=JSON.parse(store.get(akey())||'{}')}catch(e){ANS={}}try{QUEUE=JSON.parse(store.get(qkey())||'[]')}catch(e){QUEUE=[]}}
+function persist(){store.set(akey(),JSON.stringify(ANS));store.set(qkey(),JSON.stringify(QUEUE))}
+let timer=null,sending=false,failed=false;
+function record(key){return ANS[key]||(ANS[key]={changes:{}})}
+function touch(key){const r=ANS[key];r.time=new Date().toISOString();if(!QUEUE.includes(key))QUEUE.push(key);persist();status();clearTimeout(timer);timer=setTimeout(flush,1200);sideDot(key)}
+async function flush(){
+  if(!C.sync||!C.sync.url||sending||!QUEUE.length)return;sending=true;
+  try{while(QUEUE.length){const key=QUEUE[0],body=JSON.stringify({site:C.id,annotator:me,key,record:ANS[key],sent:new Date().toISOString()});
+    await fetch(C.sync.url,{method:'POST',mode:C.sync.mode||'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body});QUEUE.shift();persist();failed=false;status()}}
+  catch(e){failed=true;setTimeout(flush,30000)}
+  sending=false;status();
+}
+function status(){const s=$('#sync');if(!s)return;
+  if(!C.sync||!C.sync.url)s.textContent='Saved in this browser only. Use "Download answers" when you finish.';
+  else s.textContent=QUEUE.length?(failed?'Not sent yet ('+QUEUE.length+'), will retry. Saved in this browser.':'Sending ('+QUEUE.length+')...'):'All answers saved and sent.'}
+
+// ---------- completeness ----------
+function state(key){const r=ANS[key],it=MAP[key];if(!r)return 0;const cat=CATF.filter(f=>r[f]).length;let ch=0,need=it.change_ids.length;
+  for(const id of it.change_ids){const c=(r.changes||{})[id]||{};if(c.notReal||CATF.every(f=>c[f]))ch++}
+  if(cat===3&&ch===need)return 2;return cat||ch||(r.note?1:0)?1:0}
+function sideDot(key){const e=document.querySelector('.li[data-k="'+key+'"] .dot');if(e)e.className='dot '+['','part','done'][state(key)];progress()}
+function progress(){const v=view(),d=v.filter(i=>state(i.key)===2).length;const p=$('#prog');if(p)p.textContent=d+' of '+v.length+' done'}
+const TABNAME={meta:'Meta',x:'X',youtube:'YouTube',tiktok:'TikTok'};
+const view=()=>IDX.filter(i=>i.set===SET);
+
+// ---------- login ----------
+function showLogin(){
+  app.textContent='';const b=el('div');b.id='login';
+  b.append(el('h1','',C.title),el('p','',C.intro));
+  b.append(el('p','mut','Enter your name so that your answers are kept apart from other people\'s. This is not a password: use the same name each time you return. Your name and your answers are stored for the study.'));
+  const inp=el('input');inp.placeholder='Your name';inp.value=me;inp.setAttribute('aria-label','Your name');
+  const go=el('button','btn pri','Start');
+  const run=()=>{const n=inp.value.trim();if(!n){inp.focus();return}me=n;store.set(P+'name',me);start()};
+  go.onclick=run;inp.onkeydown=e=>{if(e.key==='Enter')run()};
+  b.append(inp,go);app.append(b);inp.focus();
+}
+
+// ---------- main ----------
+async function start(){
+  loadMine();
+  if(!IDX.length){const j=await (await fetch('data/index.json')).json();IDX=j.items;IDX.forEach(i=>MAP[i.key]=i)}
+  app.textContent='';
+  const h=el('header');h.append(el('h1','',C.title));
+  const sets=[...new Set(IDX.map(i=>i.set))];
+  if(!sets.includes(SET))SET=sets[0];
+  if(sets.length>1){const t=el('div','tabs');for(const x of sets){const n=IDX.filter(i=>i.set===x).length;const bt=el('button','tab'+(x===SET?' on':''),(TABNAME[x]||x)+' ('+n+')');bt.type='button';bt.onclick=()=>{SET=x;t.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e===bt));side();progress();const v=view();if(v.length&&!v.some(i=>i.key===cur))open((v.find(i=>state(i.key)<2)||v[0]).key)};t.append(bt)}h.append(t)}
+  const pg=el('span','mut');pg.id='prog';h.append(pg,el('span','sp'));
+  const sy=el('span','mut');sy.id='sync';h.append(sy);
+  const g=el('button','btn','Guide');g.onclick=()=>$('#guide').classList.toggle('on');
+  const dj=el('button','btn','Download answers');dj.onclick=()=>download('json');
+  const dc=el('button','btn','CSV');dc.onclick=()=>download('csv');
+  const nm=el('button','btn',me+' · change name');nm.onclick=()=>{showLogin()};
+  h.append(g,dj,dc,nm);
+  const guide=el('div');guide.id='guide';guide.append(...guideHtml());
+  const lay=el('div');lay.id='layout';const sd=el('div');sd.id='side';const mn=el('div');mn.id='main';lay.append(sd,mn);
+  app.append(h,guide,lay);side();status();progress();
+  window.onhashchange=()=>{const k=location.hash.slice(1);if(MAP[k]&&k!==cur)open(k,true)};
+  const k0=location.hash.slice(1);if(MAP[k0]&&MAP[k0].set!==SET){SET=MAP[k0].set;document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.textContent.startsWith(TABNAME[SET]||SET)));side();progress()}const v=view();open(MAP[k0]?k0:(v.find(i=>state(i.key)<2)||v[0]).key,true);
+  flush();
+}
+function side(){const sd=$('#side');sd.textContent='';let g=null;
+  for(const i of view()){
+    const d=el('div','li'+(i.key===cur?' cur':''));d.dataset.k=i.key;d.append(el('span','dot '+['','part','done'][state(i.key)]));
+    const t=el('div');t.append(document.createTextNode((i.new_categories[0]||i.old_categories[0]||'').slice(0,46)||'(no category)'),el('small','',i.old_version+' → '+i.new_version+' · '+i.kind));d.append(t);d.onclick=()=>open(i.key);sd.append(d)}
+}
+async function detail(key){if(!DETCACHE[key])DETCACHE[key]=await (await fetch('data/items/'+key+'.json')).json();return DETCACHE[key]}
+async function open(key,noHash){
+  cur=key;if(!noHash)location.hash=key;document.querySelectorAll('.li').forEach(e=>e.classList.toggle('cur',e.dataset.k===key));
+  const mn=$('#main');mn.textContent='Loading...';let d;try{d=await detail(key)}catch(e){mn.textContent='Could not load this case. Reload the page.';return}
+  if(cur!==key)return;render(d);window.scrollTo(0,0);mn.scrollTop=0;
+}
+function opts(kind,val,pick){const w=el('span','opts');for(const [v,l] of OPT[kind]){const b=el('button','opt'+(val===v?' sel':''),l);b.type='button';b.onclick=()=>{const nv=val===v?'':v;pick(nv);w.replaceWith(opts(kind,nv,pick))};w.append(b)}return w}
+function hintOrder(key,box){const r=ANS[key]||{},m=Math.max(-1,...Object.values(r.changes||{}).filter(c=>!c.notReal&&c.order&&c.order!=='none').map(c=>+c.order));
+  box.textContent='';if(r.order&&r.order!=='none'&&m>=0&&+r.order<m){box.append(el('span','hint','One of your changes has a higher order (' + m + ') than the whole category (' + r.order + '). The category order is normally the highest order of its changes.'))}}
+function render(d){
+  const key=d.key,mn=$('#main');mn.textContent='';
+  mn.append(el('h2','',d.new_categories.join(' | ')||'(no counterpart in the new version)'));
+  const sub=el('div','mut');sub.append(document.createTextNode(d.old_version+' → '+d.new_version+' '),el('span','tag',d.kind),document.createTextNode('old: '+(d.old_categories.join(' | ')||'(none)')));mn.append(sub);
+  // A. category
+  const A=el('div','card');A.append(el('h3','','1. The category as a whole'));A.append(el('p','mut','Read all the changes below first, then judge the category.'));
+  const hb=el('div');
+  const rowsEl=[];
+  if(d.model){const M=el('div','card');M.style.background='var(--bg)';M.append(el('b','','The model\'s answer: '),document.createTextNode(CATF.map(f=>LAB[f]+' '+(d.model.label[f]==='none'&&f==='order'?'no order':d.model.label[f])).join(' · ')));
+    if(d.model.rationale)M.append(el('p','mut',d.model.rationale));
+    const ag=el('button','opt','Accept the model\'s answer for all three');ag.type='button';ag.onclick=()=>{for(const f of CATF)record(key)[f]=String(d.model.label[f]);touch(key);render(d)};M.append(ag);A.append(M)}
+  for(const f of CATF){const row=el('div','fld');row.append(el('b','',LAB[f]));const pick=v=>{record(key)[f]=v;touch(key);hintOrder(key,hb)};row.append(opts(f,(ANS[key]||{})[f]||'',pick));A.append(row)}
+  A.append(hb);hintOrder(key,hb);mn.append(A);
+  // B. changes
+  const B=el('div');B.append(el('h3','','2. Each change'),el('p','mut','For each change give the order of the group of changes it belongs to (or its own order if it stands alone), and what this change alone does to coverage and restrictiveness. A change has one direction. Tick "not a real change" for artefacts or errors of the list.'));
+  for(const c of d.changes){const r=((ANS[key]||{}).changes||{})[c.id]||{};
+    const box=el('div','chg'+(r.notReal?' notreal':''));box.append(el('h4','',c.id));
+    const ba=el('div','ba'),b1=el('div'),b2=el('div');b1.append(el('div','l','Before'),document.createTextNode(c.before));b2.append(el('div','r','After'),document.createTextNode(c.after));ba.append(b1,b2);box.append(ba);
+    const ev=el('details');ev.append(el('summary','','Lines the change refers to'));const two=el('div','two');
+    for(const [t,list] of [['Old version',c.old],['New version',c.new]]){const x=el('div');x.append(el('b','mut',t));const e=el('div','ev');
+      if(!list.length)e.append(el('i','mut','no line'));for(const l of list){const ln=el('div','ln');ln.append(el('span','id',l.id),document.createTextNode(l.text));const cx=[l.cat,l.lab,l.sub].filter(Boolean).join(' › ');if(cx)ln.append(el('div','ctx',cx));e.append(ln)}x.append(e);two.append(x)}
+    ev.append(two);box.append(ev);
+    const upd=(f,v)=>{const rr=record(key);const cc=rr.changes[c.id]||(rr.changes[c.id]={});cc[f]=v;touch(key);hintOrder(key,hb)};
+    const rows=[['order','order'],['coverage','chcoverage'],['restrictiveness','chrestrictiveness']];const holder=el('div');
+    const fill=()=>{holder.textContent='';const cc=(((ANS[key]||{}).changes||{})[c.id])||{};
+      for(const [f,k] of rows){const row=el('div','fld');row.append(el('b','',LAB[f]));row.append(opts(k,cc[f]||'',v=>upd(f,v)));holder.append(row)}
+      holder.style.display=cc.notReal?'none':''};
+    box.append(holder);fill();
+    const lab=el('label','chk');const cb=el('input');cb.type='checkbox';cb.checked=!!r.notReal;cb.onchange=()=>{upd('notReal',cb.checked);box.classList.toggle('notreal',cb.checked);fill()};lab.append(cb,document.createTextNode('This is not a real change'));box.append(lab);
+    B.append(box)}
+  if(!d.changes.length)B.append(el('p','mut','The list has no changes for this case.'));
+  mn.append(B);
+  // C. texts
+  const T=el('div','card');T.append(el('h3','','Full text of the mapped categories'),el('p','mut','Lines cited by the changes are highlighted, with the change numbers.'));const two=el('div','two');
+  for(const [t,list] of [['Old version: '+d.old_version,d.old_text],['New version: '+d.new_version,d.new_text]]){const x=el('div');x.append(el('b','',t));const tx=el('div','txt');
+    if(!list.length)tx.append(el('i','mut','no counterpart'));
+    for(const cat of list)for(const l of cat.lines){const ln=el('div','ln'+(l.level?' h'+l.level:'')+(l.cited.length?' cit':''));ln.style.marginLeft=(l.level?0:l.depth*16)+'px';
+      ln.append(el('span','id',l.id),document.createTextNode((l.item&&!l.level?'• ':'')+l.text));if(l.cited.length)ln.append(el('sup','',' '+l.cited.join(',')));tx.append(ln)}
+    x.append(tx);two.append(x)}
+  T.append(two);mn.append(T);
+  // D. note + nav
+  const N=el('div','note');N.append(el('b','','Your comment (optional)'));const ta=el('textarea');ta.value=(ANS[key]||{}).note||'';ta.onchange=()=>{record(key).note=ta.value;touch(key)};N.append(ta);mn.append(N);
+  const nav=el('div','nav'),v=view(),k=v.findIndex(i=>i.key===key);
+  const pv=el('button','btn','Previous');pv.onclick=()=>v[k-1]&&open(v[k-1].key);const nx=el('button','btn','Next');nx.onclick=()=>v[k+1]&&open(v[k+1].key);
+  const nu=el('button','btn pri','Next not done');nu.onclick=()=>{const j=v.slice(k+1).concat(v.slice(0,k)).find(i=>state(i.key)<2);if(j)open(j.key);else alert('All cases are done.')};
+  nav.append(pv,nx,nu);mn.append(nav);
+}
+
+// ---------- download ----------
+function download(kind){
+  let text,type,name='annotations_'+norm(me).replace(/[^a-z0-9]+/g,'_')+'.'+kind;
+  if(kind==='json'){text=JSON.stringify({site:C.id,annotator:me,saved:new Date().toISOString(),answers:ANS},null,1);type='application/json'}
+  else{const q=s=>'"'+String(s==null?'':s).replace(/"/g,'""')+'"';const rows=[['annotator','case','level','id','order','coverage','restrictiveness','not_real','note','time']];
+    for(const [k,r] of Object.entries(ANS)){rows.push([me,k,'category','',r.order,r.coverage,r.restrictiveness,'',r.note,r.time]);for(const [id,c] of Object.entries(r.changes||{}))rows.push([me,k,'change',id,c.order,c.coverage,c.restrictiveness,c.notReal?'yes':'',r.note,r.time])}
+    text=rows.map(r=>r.map(q).join(',')).join('\n');type='text/csv'}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);
+}
+
+// ---------- guide ----------
+function guideHtml(){const out=[];const h=t=>out.push(el('h3','',t)),p=t=>out.push(el('p','',t));
+  h('Order: what kind of change is it?');
+  p('0 — Rewrite or clarification. The wording or layout changes, the meaning stays. For example: a renamed heading, a rule moved under an equivalent heading, an example that the old wording already covered.');
+  p('1 — Change in the settings of an existing action. The platform still uses the same action for the same reason, but when it applies changes: a threshold, a definition, an exception, a covered actor or a class of content.');
+  p('2 — Change in an action or its role. An action is introduced, withdrawn, replaced or combined, or it serves a different function. Example: content that was removed now gets a warning screen and an age limit. One class of content moving between actions is order 1; several classes moving together so that the action serves a different function is order 2.');
+  p('3 — Change in the aims or their priority. The category takes up or gives up a goal, or resolves a conflict between goals differently. Check that the aim is really new, not just newly placed in this category.');
+  p('No order — nothing changed in the text, apart from formatting or capture errors.');
+  h('Coverage: how much content is subject to the rules?');
+  p('Expands: cases come under the rules that did not before. Narrows: cases leave. Mixed: both happen. None: no change in range. Content that moved here from elsewhere with the same treatment was already covered. Moving a case from one action to another inside the category does not change coverage.');
+  h('Restrictiveness: how strictly are the covered cases treated?');
+  p('Tighter: a more severe or more certain response (for example warning becomes removal). Looser: a softer or more conditional response. Mixed: both. None: no change. Extending the same response to more cases is coverage, not restrictiveness.');
+  h('For each change');
+  p('Order: the order of the group of changes it belongs to; if it stands alone, its own order. The order of the whole category is normally the highest order of its changes. Coverage and restrictiveness: what this one change does. A change has one direction; if a change seems to go both ways, comment on it.');
+  h('Your answers');
+  p('Everything you click is saved at once in this browser. You can stop and come back with the same name.');
+  return out}
+
+if(me&&store.get(P+'name'))start();else showLogin();
+})();
+</script></body></html>
