@@ -194,21 +194,15 @@ function download(kind){
 }
 
 // ---------- guide ----------
-function guideHtml(){const out=[];const h=t=>out.push(el('h3','',t)),p=t=>out.push(el('p','',t));
-  h('Order: what kind of change is it?');
-  p('0 — Rewrite or clarification. The wording or layout changes, the meaning stays. For example: a renamed heading, a rule moved under an equivalent heading, an example that the old wording already covered.');
-  p('1 — Change in the settings of an existing action. The platform still uses the same action for the same reason, but when it applies changes: a threshold, a definition, an exception, a covered actor or a class of content.');
-  p('2 — Change in an action or its role. An action is introduced, withdrawn, replaced or combined, or it serves a different function. Example: content that was removed now gets a warning screen and an age limit. One class of content moving between actions is order 1; several classes moving together so that the action serves a different function is order 2.');
-  p('3 — Change in the aims or their priority. The category takes up or gives up a goal, or resolves a conflict between goals differently. Check that the aim is really new, not just newly placed in this category.');
-  p('No order — nothing changed in the text, apart from formatting or capture errors.');
-  h('Coverage: how much content is subject to the rules?');
-  p('Expands: cases come under the rules that did not before. Narrows: cases leave. Mixed: both happen. None: no change in range. Content that moved here from elsewhere with the same treatment was already covered. Moving a case from one action to another inside the category does not change coverage.');
-  h('Restrictiveness: how strictly are the covered cases treated?');
-  p('Tighter: a more severe or more certain response (for example warning becomes removal). Looser: a softer or more conditional response. Mixed: both. None: no change. Extending the same response to more cases is coverage, not restrictiveness.');
-  h('For each change');
-  p('Order: the order of the group of changes it belongs to; if it stands alone, its own order. The order of the whole category is normally the highest order of its changes. Coverage and restrictiveness: what this one change does. A change has one direction; if a change seems to go both ways, comment on it.');
-  h('Your answers');
-  p('Everything you click is saved at once in this browser. You can stop and come back with the same name.');
+function inline(t){const f=document.createDocumentFragment();t.split(/(\*\*[^*]+\*\*|`[^`]+`)/).forEach(x=>{if(x.startsWith('**'))f.append(el('b','',x.slice(2,-2)));else if(x.startsWith('`'))f.append(el('code','',x.slice(1,-1)));else f.append(document.createTextNode(x))});return f}
+function renderGuide(md,box){let list=null;for(const raw of md.split('\n')){const l=raw.replace(/\s+$/,'');if(!l){list=null;continue}
+  let m;if(m=l.match(/^(#+) (.*)/)){list=null;box.append(el(m[1].length===1?'h3':'h4','',m[2]));continue}
+  if(m=l.match(/^\s*(?:\d+\.|-) (.*)/)){if(!list){list=el(/^\s*\d/.test(l)?'ol':'ul');box.append(list)}const li=el('li');li.append(inline(m[1]));list.append(li);continue}
+  list=null;const p=el('p');p.append(inline(l.trim()));box.append(p)}}
+function guideHtml(){const out=[];
+  const n=el('p','mut','This is the text the model received (verbatim). It says how orders, coverage and restrictiveness are defined and how the changes are to be read. Please apply the same definitions. Wording such as "Return" or "Identify" addresses the model.');out.push(n);
+  const box=el('div');box.textContent='Loading...';out.push(box);
+  fetch('data/guide.md').then(r=>r.text()).then(t=>{box.textContent='';renderGuide(t,box);box.append(el('h3','','Your answers'),el('p','','Everything you click is saved at once in this browser and sent to the project table. You can stop and come back with the same name.'))}).catch(()=>{box.textContent='Could not load the guide. Reload the page.'});
   return out}
 
 if(me&&store.get(P+'name'))start();else showLogin();
