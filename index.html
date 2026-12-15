@@ -22,6 +22,7 @@ header h1{font-size:16px;margin:0 8px 0 0}.mut{color:var(--mut);font-size:13px}.
 h2{margin:0 0 2px;font-size:20px}.tag{display:inline-block;background:var(--accbg);border-radius:4px;padding:0 7px;font-size:12px;margin-right:4px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0}
 .card h3{margin:0 0 8px;font-size:15px}.fld{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}.fld b{width:128px;flex:none}
+.guide hr,#guide hr{border:0;border-top:1px solid var(--line);margin:18px 0}
 .tabs{display:flex;gap:4px}.tab{border:1px solid var(--line);background:var(--card);border-radius:5px;padding:4px 12px;font-size:14px}.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .opts{display:inline-flex;gap:5px;flex-wrap:wrap}.opt{border:1px solid var(--line);background:var(--card);border-radius:5px;padding:3px 11px;font-size:14px}.opt.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
 .hint{font-size:12.5px;color:var(--warn);background:var(--warnbg);border-radius:4px;padding:2px 8px}
@@ -196,7 +197,7 @@ function download(kind){
 // ---------- guide ----------
 function inline(t){const f=document.createDocumentFragment();t.split(/(\*\*[^*]+\*\*|`[^`]+`)/).forEach(x=>{if(x.startsWith('**'))f.append(el('b','',x.slice(2,-2)));else if(x.startsWith('`'))f.append(el('code','',x.slice(1,-1)));else f.append(document.createTextNode(x))});return f}
 function renderGuide(md,box){let list=null;for(const raw of md.split('\n')){const l=raw.replace(/\s+$/,'');if(!l){list=null;continue}
-  let m;if(m=l.match(/^(#+) (.*)/)){list=null;box.append(el(m[1].length===1?'h3':'h4','',m[2]));continue}
+  let m;if(m=l.match(/^(#+) (.*)/)){list=null;if(m[1].length===1&&box.children.length)box.append(el('hr'));box.append(el(m[1].length===1?'h3':'h4','',m[2]));continue}
   if(m=l.match(/^\s*(?:\d+\.|-) (.*)/)){if(!list){list=el(/^\s*\d/.test(l)?'ol':'ul');box.append(list)}const li=el('li');li.append(inline(m[1]));list.append(li);continue}
   list=null;const p=el('p');p.append(inline(l.trim()));box.append(p)}}
 function guideHtml(){const out=[];
