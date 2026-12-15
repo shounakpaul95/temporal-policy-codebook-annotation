@@ -122,7 +122,7 @@ async function start(){
   flush();
 }
 function side(){const sd=$('#side');sd.textContent='';let g=null;
-  for(const i of view()){
+  let go=null;for(const i of view()){if(i.order&&i.order!==go){go=i.order;const n=view().filter(x=>x.order===go).length;sd.append(el('div','gh','Order '+go+' ('+n+')'))}
     const d=el('div','li'+(i.key===cur?' cur':''));d.dataset.k=i.key;d.append(el('span','dot '+['','part','done'][state(i.key)]));
     const t=el('div');t.append(document.createTextNode((i.new_categories[0]||i.old_categories[0]||'').slice(0,46)||'(no category)'),el('small','',i.old_version+' → '+i.new_version+' · '+i.kind));d.append(t);d.onclick=()=>open(i.key);sd.append(d)}
 }

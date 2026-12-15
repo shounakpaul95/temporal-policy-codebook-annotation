@@ -1,29 +1,6 @@
 {
 "items": [
 {
-"key": "meta_2010_2011_1",
-"set": "meta",
-"old_version": "2010",
-"new_version": "2011",
-"kind": "renamed",
-"old_categories": [
-"Content Code of Conduct"
-],
-"new_categories": [
-"Facebook Community Standards"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8"
-]
-},
-{
 "key": "meta_2010_2011_2",
 "set": "meta",
 "old_version": "2010",
@@ -39,6 +16,7 @@
 "Graphic Violence",
 "Sex & Nudity"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -70,6 +48,7 @@
 "new_categories": [
 "Promoting Self-Harm"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -89,6 +68,7 @@
 "new_categories": [
 "Intellectual Property"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -107,6 +87,7 @@
 "new_categories": [
 "Nudity and Pornography"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -114,45 +95,6 @@
 "C4",
 "C5",
 "C6"
-]
-},
-{
-"key": "meta_2011_2012_10",
-"set": "meta",
-"old_version": "2011",
-"new_version": "2012",
-"kind": "same",
-"old_categories": [
-"Reporting Abuse"
-],
-"new_categories": [
-"Reporting Abuse"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4"
-]
-},
-{
-"key": "meta_2012_2013_1",
-"set": "meta",
-"old_version": "2012",
-"new_version": "2013",
-"kind": "same",
-"old_categories": [
-"Graphic Content"
-],
-"new_categories": [
-"Graphic Content"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5"
 ]
 },
 {
@@ -165,54 +107,12 @@
 "new_categories": [
 "Regulated Goods"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
 "C3",
 "C4"
-]
-},
-{
-"key": "meta_2014_2015_3",
-"set": "meta",
-"old_version": "2014",
-"new_version": "2015",
-"kind": "merged",
-"old_categories": [
-"Hate Speech",
-"Graphic Content",
-"Nudity"
-],
-"new_categories": [
-"Encouraging respectful behavior"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9",
-"C10",
-"C11",
-"C12",
-"C13",
-"C14",
-"C15",
-"C16",
-"C17",
-"C18",
-"C19",
-"C20",
-"C21",
-"C22",
-"C23",
-"C24",
-"C25",
-"C26"
 ]
 },
 {
@@ -229,6 +129,7 @@
 "new_categories": [
 "Keeping your account and personal information secure"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -257,6 +158,7 @@
 "new_categories": [
 "Reporting Abuse"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -282,68 +184,12 @@
 "new_categories": [
 "Community Standards"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
 "C3",
 "C4"
-]
-},
-{
-"key": "meta_2016_2017_3",
-"set": "meta",
-"old_version": "2016",
-"new_version": "2017",
-"kind": "same",
-"old_categories": [
-"Encouraging respectful behavior"
-],
-"new_categories": [
-"Encouraging respectful behavior"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8"
-]
-},
-{
-"key": "meta_2017_2018_1",
-"set": "meta",
-"old_version": "2017",
-"new_version": "2018",
-"kind": "merged",
-"old_categories": [
-"Community Standards",
-"Reporting Abuse"
-],
-"new_categories": [
-"Introduction"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9",
-"C10",
-"C11",
-"C12",
-"C13",
-"C14",
-"C15",
-"C16",
-"C17",
-"C18"
 ]
 },
 {
@@ -356,31 +202,13 @@
 "new_categories": [
 "False News"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
 "C3",
 "C4",
 "C5"
-]
-},
-{
-"key": "meta_2018_2019_18",
-"set": "meta",
-"old_version": "2018",
-"new_version": "2019",
-"kind": "same",
-"old_categories": [
-"Memorialization"
-],
-"new_categories": [
-"Memorialization"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4"
 ]
 },
 {
@@ -395,6 +223,7 @@
 "new_categories": [
 "Suicide and Self-Injury"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -405,27 +234,6 @@
 "C7",
 "C8",
 "C9"
-]
-},
-{
-"key": "meta_2019_2020_14",
-"set": "meta",
-"old_version": "2019",
-"new_version": "2020",
-"kind": "same",
-"old_categories": [
-"Adult Nudity and Sexual Activity"
-],
-"new_categories": [
-"Adult Nudity and Sexual Activity"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6"
 ]
 },
 {
@@ -440,6 +248,7 @@
 "new_categories": [
 "Memorialization"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -452,64 +261,6 @@
 ]
 },
 {
-"key": "meta_2020_2021_3",
-"set": "meta",
-"old_version": "2020",
-"new_version": "2021",
-"kind": "same",
-"old_categories": [
-"Dangerous Individuals and Organizations"
-],
-"new_categories": [
-"Dangerous Individuals and Organizations"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9",
-"C10",
-"C11",
-"C12",
-"C13",
-"C14",
-"C15",
-"C16",
-"C17",
-"C18",
-"C19",
-"C20",
-"C21",
-"C22",
-"C23"
-]
-},
-{
-"key": "meta_2021_2022_17",
-"set": "meta",
-"old_version": "2021",
-"new_version": "2022",
-"kind": "same",
-"old_categories": [
-"Account Integrity and Authentic Identity"
-],
-"new_categories": [
-"Account Integrity and Authentic Identity"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5"
-]
-},
-{
 "key": "meta_2023_2024_23",
 "set": "meta",
 "old_version": "2023",
@@ -519,6 +270,7 @@
 "new_categories": [
 "Using Meta Intellectual Property and Licenses"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -543,6 +295,7 @@
 "new_categories": [
 "Hateful Conduct"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -584,6 +337,7 @@
 "Prohibited Commercial Practices",
 "Restricted Goods and Services"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -637,6 +391,276 @@
 ]
 },
 {
+"key": "meta_2010_2011_1",
+"set": "meta",
+"old_version": "2010",
+"new_version": "2011",
+"kind": "renamed",
+"old_categories": [
+"Content Code of Conduct"
+],
+"new_categories": [
+"Facebook Community Standards"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8"
+]
+},
+{
+"key": "meta_2011_2012_10",
+"set": "meta",
+"old_version": "2011",
+"new_version": "2012",
+"kind": "same",
+"old_categories": [
+"Reporting Abuse"
+],
+"new_categories": [
+"Reporting Abuse"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4"
+]
+},
+{
+"key": "meta_2012_2013_1",
+"set": "meta",
+"old_version": "2012",
+"new_version": "2013",
+"kind": "same",
+"old_categories": [
+"Graphic Content"
+],
+"new_categories": [
+"Graphic Content"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5"
+]
+},
+{
+"key": "meta_2014_2015_3",
+"set": "meta",
+"old_version": "2014",
+"new_version": "2015",
+"kind": "merged",
+"old_categories": [
+"Hate Speech",
+"Graphic Content",
+"Nudity"
+],
+"new_categories": [
+"Encouraging respectful behavior"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9",
+"C10",
+"C11",
+"C12",
+"C13",
+"C14",
+"C15",
+"C16",
+"C17",
+"C18",
+"C19",
+"C20",
+"C21",
+"C22",
+"C23",
+"C24",
+"C25",
+"C26"
+]
+},
+{
+"key": "meta_2016_2017_3",
+"set": "meta",
+"old_version": "2016",
+"new_version": "2017",
+"kind": "same",
+"old_categories": [
+"Encouraging respectful behavior"
+],
+"new_categories": [
+"Encouraging respectful behavior"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8"
+]
+},
+{
+"key": "meta_2017_2018_1",
+"set": "meta",
+"old_version": "2017",
+"new_version": "2018",
+"kind": "merged",
+"old_categories": [
+"Community Standards",
+"Reporting Abuse"
+],
+"new_categories": [
+"Introduction"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9",
+"C10",
+"C11",
+"C12",
+"C13",
+"C14",
+"C15",
+"C16",
+"C17",
+"C18"
+]
+},
+{
+"key": "meta_2018_2019_18",
+"set": "meta",
+"old_version": "2018",
+"new_version": "2019",
+"kind": "same",
+"old_categories": [
+"Memorialization"
+],
+"new_categories": [
+"Memorialization"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4"
+]
+},
+{
+"key": "meta_2019_2020_14",
+"set": "meta",
+"old_version": "2019",
+"new_version": "2020",
+"kind": "same",
+"old_categories": [
+"Adult Nudity and Sexual Activity"
+],
+"new_categories": [
+"Adult Nudity and Sexual Activity"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"key": "meta_2020_2021_3",
+"set": "meta",
+"old_version": "2020",
+"new_version": "2021",
+"kind": "same",
+"old_categories": [
+"Dangerous Individuals and Organizations"
+],
+"new_categories": [
+"Dangerous Individuals and Organizations"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9",
+"C10",
+"C11",
+"C12",
+"C13",
+"C14",
+"C15",
+"C16",
+"C17",
+"C18",
+"C19",
+"C20",
+"C21",
+"C22",
+"C23"
+]
+},
+{
+"key": "meta_2021_2022_17",
+"set": "meta",
+"old_version": "2021",
+"new_version": "2022",
+"kind": "same",
+"old_categories": [
+"Account Integrity and Authentic Identity"
+],
+"new_categories": [
+"Account Integrity and Authentic Identity"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5"
+]
+},
+{
 "key": "x_2009_2010_3",
 "set": "x",
 "old_version": "2009",
@@ -646,6 +670,7 @@
 "new_categories": [
 "Following Rules and Best Practices"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -669,6 +694,7 @@
 "new_categories": [
 "Automation Rules and Best Practices"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -694,92 +720,6 @@
 ]
 },
 {
-"key": "x_2009_2010_5",
-"set": "x",
-"old_version": "2009",
-"new_version": "2010",
-"kind": "removed",
-"old_categories": [
-"User name squatting is against the Twitter Rules"
-],
-"new_categories": [],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9"
-]
-},
-{
-"key": "x_2011_2012_4",
-"set": "x",
-"old_version": "2011",
-"new_version": "2012",
-"kind": "same",
-"old_categories": [
-"Automation Rules and Best Practices"
-],
-"new_categories": [
-"Automation Rules and Best Practices"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9",
-"C10",
-"C11",
-"C12",
-"C13",
-"C14",
-"C15",
-"C16",
-"C17",
-"C18",
-"C19",
-"C20",
-"C21",
-"C22",
-"C23",
-"C24"
-]
-},
-{
-"key": "x_2012_2013_6",
-"set": "x",
-"old_version": "2012",
-"new_version": "2013",
-"kind": "new",
-"old_categories": [],
-"new_categories": [
-"Trademark policy"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9",
-"C10",
-"C11",
-"C12"
-]
-},
-{
 "key": "x_2012_2013_9",
 "set": "x",
 "old_version": "2012",
@@ -789,6 +729,7 @@
 "new_categories": [
 "Copyright and DMCA policy"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -801,28 +742,6 @@
 "C9",
 "C10",
 "C11"
-]
-},
-{
-"key": "x_2014_2015_1",
-"set": "x",
-"old_version": "2014",
-"new_version": "2015",
-"kind": "same",
-"old_categories": [
-"The Twitter Rules"
-],
-"new_categories": [
-"The Twitter Rules"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7"
 ]
 },
 {
@@ -841,6 +760,7 @@
 "Abusive Behavior",
 "Spam"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -876,46 +796,6 @@
 ]
 },
 {
-"key": "x_2015_2016_6",
-"set": "x",
-"old_version": "2015",
-"new_version": "2016",
-"kind": "same",
-"old_categories": [
-"Automation rules and best practices"
-],
-"new_categories": [
-"Automation rules and best practices"
-],
-"change_ids": [
-"C1",
-"C2"
-]
-},
-{
-"key": "x_2016_2017_1",
-"set": "x",
-"old_version": "2016",
-"new_version": "2017",
-"kind": "same",
-"old_categories": [
-"The Twitter Rules"
-],
-"new_categories": [
-"The Twitter Rules"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8"
-]
-},
-{
 "key": "x_2016_2017_5",
 "set": "x",
 "old_version": "2016",
@@ -925,6 +805,7 @@
 "new_categories": [
 "Twitter Ads policies"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -960,6 +841,7 @@
 "new_categories": [
 "Child sexual exploitation policy"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -968,35 +850,6 @@
 "C5",
 "C6",
 "C7"
-]
-},
-{
-"key": "x_2017_2018_3",
-"set": "x",
-"old_version": "2017",
-"new_version": "2018",
-"kind": "same",
-"old_categories": [
-"Copyright policy"
-],
-"new_categories": [
-"Copyright policy"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9",
-"C10",
-"C11",
-"C12",
-"C13",
-"C14"
 ]
 },
 {
@@ -1019,6 +872,7 @@
 "Platform manipulation and spam policy",
 "Our approach to policy development and enforcement philosophy"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1094,6 +948,7 @@
 "new_categories": [
 "Sensitive media policy"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1134,6 +989,7 @@
 "new_categories": [
 "Private information policy"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1163,6 +1019,7 @@
 "new_categories": [
 "Election integrity policy"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1185,6 +1042,7 @@
 "Twitter Ads policies"
 ],
 "new_categories": [],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1219,69 +1077,10 @@
 "How to contact Twitter about media concerning a deceased family member"
 ],
 "new_categories": [],
+"order": "3",
 "change_ids": [
 "C1",
 "C2"
-]
-},
-{
-"key": "x_2018_2019_17",
-"set": "x",
-"old_version": "2018",
-"new_version": "2019",
-"kind": "removed",
-"old_categories": [
-"About search rules and restrictions"
-],
-"new_categories": [],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6"
-]
-},
-{
-"key": "x_2019_2020_9",
-"set": "x",
-"old_version": "2019",
-"new_version": "2020",
-"kind": "new",
-"old_categories": [],
-"new_categories": [
-"Synthetic and manipulated media policy"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4"
-]
-},
-{
-"key": "x_2020_2021_1",
-"set": "x",
-"old_version": "2020",
-"new_version": "2021",
-"kind": "same",
-"old_categories": [
-"Abusive behavior"
-],
-"new_categories": [
-"Abusive behavior"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9"
 ]
 },
 {
@@ -1296,6 +1095,7 @@
 "new_categories": [
 "The Twitter Rules"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1313,6 +1113,7 @@
 "new_categories": [
 "Perpetrators of violent attacks policy"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1336,6 +1137,7 @@
 "new_categories": [
 "Child safety"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1363,17 +1165,16 @@
 ]
 },
 {
-"key": "youtube_2006_2007_1",
-"set": "youtube",
-"old_version": "2006",
-"new_version": "2007",
-"kind": "same",
+"key": "x_2009_2010_5",
+"set": "x",
+"old_version": "2009",
+"new_version": "2010",
+"kind": "removed",
 "old_categories": [
-"Don't Cross the Line"
+"User name squatting is against the Twitter Rules"
 ],
-"new_categories": [
-"Don't Cross the Line"
-],
+"new_categories": [],
+"order": "2",
 "change_ids": [
 "C1",
 "C2",
@@ -1387,76 +1188,18 @@
 ]
 },
 {
-"key": "youtube_2007_2008_2",
-"set": "youtube",
-"old_version": "2007",
-"new_version": "2008",
+"key": "x_2011_2012_4",
+"set": "x",
+"old_version": "2011",
+"new_version": "2012",
 "kind": "same",
 "old_categories": [
-"Don't Cross the Line"
+"Automation Rules and Best Practices"
 ],
 "new_categories": [
-"Don't Cross the Line"
+"Automation Rules and Best Practices"
 ],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9",
-"C10",
-"C11",
-"C12",
-"C13",
-"C14",
-"C15",
-"C16",
-"C17",
-"C18",
-"C19",
-"C20",
-"C21"
-]
-},
-{
-"key": "youtube_2008_2009_2",
-"set": "youtube",
-"old_version": "2008",
-"new_version": "2009",
-"kind": "same",
-"old_categories": [
-"Community Guideline Tips"
-],
-"new_categories": [
-"Community Guideline Tips"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8"
-]
-},
-{
-"key": "youtube_2009_2010_2",
-"set": "youtube",
-"old_version": "2009",
-"new_version": "2010",
-"kind": "renamed",
-"old_categories": [
-"Account and Policies: General Policy Enforcement Information"
-],
-"new_categories": [
-"Account and Policies: General Policy Enforcement"
-],
+"order": "2",
 "change_ids": [
 "C1",
 "C2",
@@ -1481,12 +1224,216 @@
 "C21",
 "C22",
 "C23",
-"C24",
-"C25",
-"C26",
-"C27",
-"C28",
-"C29"
+"C24"
+]
+},
+{
+"key": "x_2012_2013_6",
+"set": "x",
+"old_version": "2012",
+"new_version": "2013",
+"kind": "new",
+"old_categories": [],
+"new_categories": [
+"Trademark policy"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9",
+"C10",
+"C11",
+"C12"
+]
+},
+{
+"key": "x_2014_2015_1",
+"set": "x",
+"old_version": "2014",
+"new_version": "2015",
+"kind": "same",
+"old_categories": [
+"The Twitter Rules"
+],
+"new_categories": [
+"The Twitter Rules"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7"
+]
+},
+{
+"key": "x_2015_2016_6",
+"set": "x",
+"old_version": "2015",
+"new_version": "2016",
+"kind": "same",
+"old_categories": [
+"Automation rules and best practices"
+],
+"new_categories": [
+"Automation rules and best practices"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2"
+]
+},
+{
+"key": "x_2016_2017_1",
+"set": "x",
+"old_version": "2016",
+"new_version": "2017",
+"kind": "same",
+"old_categories": [
+"The Twitter Rules"
+],
+"new_categories": [
+"The Twitter Rules"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8"
+]
+},
+{
+"key": "x_2017_2018_3",
+"set": "x",
+"old_version": "2017",
+"new_version": "2018",
+"kind": "same",
+"old_categories": [
+"Copyright policy"
+],
+"new_categories": [
+"Copyright policy"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9",
+"C10",
+"C11",
+"C12",
+"C13",
+"C14"
+]
+},
+{
+"key": "x_2018_2019_17",
+"set": "x",
+"old_version": "2018",
+"new_version": "2019",
+"kind": "removed",
+"old_categories": [
+"About search rules and restrictions"
+],
+"new_categories": [],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"key": "x_2019_2020_9",
+"set": "x",
+"old_version": "2019",
+"new_version": "2020",
+"kind": "new",
+"old_categories": [],
+"new_categories": [
+"Synthetic and manipulated media policy"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4"
+]
+},
+{
+"key": "x_2020_2021_1",
+"set": "x",
+"old_version": "2020",
+"new_version": "2021",
+"kind": "same",
+"old_categories": [
+"Abusive behavior"
+],
+"new_categories": [
+"Abusive behavior"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9"
+]
+},
+{
+"key": "youtube_2006_2007_1",
+"set": "youtube",
+"old_version": "2006",
+"new_version": "2007",
+"kind": "same",
+"old_categories": [
+"Don't Cross the Line"
+],
+"new_categories": [
+"Don't Cross the Line"
+],
+"order": "3",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9"
 ]
 },
 {
@@ -1499,6 +1446,7 @@
 "General Policy Enforcement"
 ],
 "new_categories": [],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1519,34 +1467,6 @@
 "C17",
 "C18",
 "C19"
-]
-},
-{
-"key": "youtube_2013_2014_1",
-"set": "youtube",
-"old_version": "2013",
-"new_version": "2014",
-"kind": "same",
-"old_categories": [
-"Don't Cross the Line"
-],
-"new_categories": [
-"Don't Cross the Line"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9",
-"C10",
-"C11",
-"C12",
-"C13"
 ]
 },
 {
@@ -1572,6 +1492,7 @@
 "Harmful or dangerous content",
 "Threats"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1630,6 +1551,7 @@
 "new_categories": [
 "Violent or graphic content"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1649,6 +1571,7 @@
 "new_categories": [
 "Additional policies"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1667,6 +1590,7 @@
 "new_categories": [
 "Legal policies"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1685,6 +1609,7 @@
 "new_categories": [
 "Other reporting options"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1692,28 +1617,6 @@
 "C4",
 "C5",
 "C6"
-]
-},
-{
-"key": "youtube_2016_2017_13",
-"set": "youtube",
-"old_version": "2016",
-"new_version": "2017",
-"kind": "new",
-"old_categories": [],
-"new_categories": [
-"Age-restricted content"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9"
 ]
 },
 {
@@ -1728,6 +1631,7 @@
 "new_categories": [
 "Policies on harmful or dangerous content"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1746,6 +1650,7 @@
 "new_categories": [
 "Child Safety on YouTube"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1772,25 +1677,6 @@
 ]
 },
 {
-"key": "youtube_2017_2018_13",
-"set": "youtube",
-"old_version": "2017",
-"new_version": "2018",
-"kind": "same",
-"old_categories": [
-"Age-restricted content"
-],
-"new_categories": [
-"Age-restricted content"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4"
-]
-},
-{
 "key": "youtube_2018_2019_5",
 "set": "youtube",
 "old_version": "2018",
@@ -1802,6 +1688,7 @@
 "new_categories": [
 "Violent or graphic content policies"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1829,40 +1716,6 @@
 ]
 },
 {
-"key": "youtube_2018_2019_6",
-"set": "youtube",
-"old_version": "2018",
-"new_version": "2019",
-"kind": "renamed",
-"old_categories": [
-"Harassment and cyberbullying"
-],
-"new_categories": [
-"Harassment and cyberbullying policy"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9",
-"C10",
-"C11",
-"C12",
-"C13",
-"C14",
-"C15",
-"C16",
-"C17",
-"C18",
-"C19"
-]
-},
-{
 "key": "youtube_2018_2019_7",
 "set": "youtube",
 "old_version": "2018",
@@ -1874,6 +1727,7 @@
 "new_categories": [
 "Spam, deceptive practices & scams policies"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1914,6 +1768,7 @@
 "new_categories": [
 "Best Practices for Content with Children"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1940,6 +1795,7 @@
 "new_categories": [
 "Spam, deceptive practices, & scams policies"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -1958,37 +1814,6 @@
 ]
 },
 {
-"key": "youtube_2019_2020_12",
-"set": "youtube",
-"old_version": "2019",
-"new_version": "2020",
-"kind": "same",
-"old_categories": [
-"Child Safety on YouTube"
-],
-"new_categories": [
-"Child Safety on YouTube"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9",
-"C10",
-"C11",
-"C12",
-"C13",
-"C14",
-"C15",
-"C16"
-]
-},
-{
 "key": "youtube_2019_2020_16",
 "set": "youtube",
 "old_version": "2019",
@@ -1998,6 +1823,7 @@
 "new_categories": [
 "Violent Criminal Organizations"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -2022,6 +1848,7 @@
 "new_categories": [
 "Policies on content featuring firearms"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -2041,6 +1868,7 @@
 "Other reporting options"
 ],
 "new_categories": [],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -2060,6 +1888,7 @@
 "Creator responsibility"
 ],
 "new_categories": [],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -2079,6 +1908,7 @@
 "Best Practices for Content with Children"
 ],
 "new_categories": [],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -2087,6 +1917,304 @@
 "C5",
 "C6",
 "C7"
+]
+},
+{
+"key": "youtube_2020_2021_20",
+"set": "youtube",
+"old_version": "2020",
+"new_version": "2021",
+"kind": "new",
+"old_categories": [],
+"new_categories": [
+"COVID-19 medical misinformation policy"
+],
+"order": "3",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9",
+"C10",
+"C11",
+"C12",
+"C13",
+"C14",
+"C15",
+"C16",
+"C17"
+]
+},
+{
+"key": "youtube_2022_2023_8",
+"set": "youtube",
+"old_version": "2022",
+"new_version": "2023",
+"kind": "same",
+"old_categories": [
+"Additional policies"
+],
+"new_categories": [
+"Additional policies"
+],
+"order": "3",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6"
+]
+},
+{
+"key": "youtube_2007_2008_2",
+"set": "youtube",
+"old_version": "2007",
+"new_version": "2008",
+"kind": "same",
+"old_categories": [
+"Don't Cross the Line"
+],
+"new_categories": [
+"Don't Cross the Line"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9",
+"C10",
+"C11",
+"C12",
+"C13",
+"C14",
+"C15",
+"C16",
+"C17",
+"C18",
+"C19",
+"C20",
+"C21"
+]
+},
+{
+"key": "youtube_2008_2009_2",
+"set": "youtube",
+"old_version": "2008",
+"new_version": "2009",
+"kind": "same",
+"old_categories": [
+"Community Guideline Tips"
+],
+"new_categories": [
+"Community Guideline Tips"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8"
+]
+},
+{
+"key": "youtube_2009_2010_2",
+"set": "youtube",
+"old_version": "2009",
+"new_version": "2010",
+"kind": "renamed",
+"old_categories": [
+"Account and Policies: General Policy Enforcement Information"
+],
+"new_categories": [
+"Account and Policies: General Policy Enforcement"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9",
+"C10",
+"C11",
+"C12",
+"C13",
+"C14",
+"C15",
+"C16",
+"C17",
+"C18",
+"C19",
+"C20",
+"C21",
+"C22",
+"C23",
+"C24",
+"C25",
+"C26",
+"C27",
+"C28",
+"C29"
+]
+},
+{
+"key": "youtube_2013_2014_1",
+"set": "youtube",
+"old_version": "2013",
+"new_version": "2014",
+"kind": "same",
+"old_categories": [
+"Don't Cross the Line"
+],
+"new_categories": [
+"Don't Cross the Line"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9",
+"C10",
+"C11",
+"C12",
+"C13"
+]
+},
+{
+"key": "youtube_2016_2017_13",
+"set": "youtube",
+"old_version": "2016",
+"new_version": "2017",
+"kind": "new",
+"old_categories": [],
+"new_categories": [
+"Age-restricted content"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9"
+]
+},
+{
+"key": "youtube_2017_2018_13",
+"set": "youtube",
+"old_version": "2017",
+"new_version": "2018",
+"kind": "same",
+"old_categories": [
+"Age-restricted content"
+],
+"new_categories": [
+"Age-restricted content"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4"
+]
+},
+{
+"key": "youtube_2018_2019_6",
+"set": "youtube",
+"old_version": "2018",
+"new_version": "2019",
+"kind": "renamed",
+"old_categories": [
+"Harassment and cyberbullying"
+],
+"new_categories": [
+"Harassment and cyberbullying policy"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9",
+"C10",
+"C11",
+"C12",
+"C13",
+"C14",
+"C15",
+"C16",
+"C17",
+"C18",
+"C19"
+]
+},
+{
+"key": "youtube_2019_2020_12",
+"set": "youtube",
+"old_version": "2019",
+"new_version": "2020",
+"kind": "same",
+"old_categories": [
+"Child Safety on YouTube"
+],
+"new_categories": [
+"Child Safety on YouTube"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9",
+"C10",
+"C11",
+"C12",
+"C13",
+"C14",
+"C15",
+"C16"
 ]
 },
 {
@@ -2101,6 +2229,7 @@
 "new_categories": [
 "Suicide & self-harm policy"
 ],
+"order": "2",
 "change_ids": [
 "C1",
 "C2",
@@ -2130,36 +2259,6 @@
 ]
 },
 {
-"key": "youtube_2020_2021_20",
-"set": "youtube",
-"old_version": "2020",
-"new_version": "2021",
-"kind": "new",
-"old_categories": [],
-"new_categories": [
-"COVID-19 medical misinformation policy"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9",
-"C10",
-"C11",
-"C12",
-"C13",
-"C14",
-"C15",
-"C16",
-"C17"
-]
-},
-{
 "key": "youtube_2021_2022_8",
 "set": "youtube",
 "old_version": "2021",
@@ -2169,6 +2268,7 @@
 "new_categories": [
 "Vulgar language policy"
 ],
+"order": "2",
 "change_ids": [
 "C1",
 "C2",
@@ -2177,97 +2277,6 @@
 "C5",
 "C6",
 "C7"
-]
-},
-{
-"key": "youtube_2022_2023_8",
-"set": "youtube",
-"old_version": "2022",
-"new_version": "2023",
-"kind": "same",
-"old_categories": [
-"Additional policies"
-],
-"new_categories": [
-"Additional policies"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6"
-]
-},
-{
-"key": "tiktok_2020_2021_1",
-"set": "tiktok",
-"old_version": "2020",
-"new_version": "2021",
-"kind": "same",
-"old_categories": [
-"Minor safety"
-],
-"new_categories": [
-"Minor safety"
-],
-"change_ids": [
-"C1"
-]
-},
-{
-"key": "tiktok_2021_2022_1",
-"set": "tiktok",
-"old_version": "2021",
-"new_version": "2022",
-"kind": "same",
-"old_categories": [
-"Introduction"
-],
-"new_categories": [
-"Introduction"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9",
-"C10",
-"C11",
-"C12",
-"C13",
-"C14",
-"C15",
-"C16",
-"C17",
-"C18",
-"C19",
-"C20"
-]
-},
-{
-"key": "tiktok_2021_2022_10",
-"set": "tiktok",
-"old_version": "2021",
-"new_version": "2022",
-"kind": "same",
-"old_categories": [
-"Violent and graphic content"
-],
-"new_categories": [
-"Violent and graphic content"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4"
 ]
 },
 {
@@ -2280,6 +2289,7 @@
 "new_categories": [
 "Ineligible for the For You feed"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -2315,6 +2325,7 @@
 "Community Principles",
 "Enforcement"
 ],
+"order": "3",
 "change_ids": [
 "C1",
 "C2",
@@ -2342,6 +2353,125 @@
 ]
 },
 {
+"key": "tiktok_2022_2023_6",
+"set": "tiktok",
+"old_version": "2022",
+"new_version": "2023",
+"kind": "new",
+"old_categories": [],
+"new_categories": [
+"Accounts and Features"
+],
+"order": "3",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9",
+"C10",
+"C11",
+"C12",
+"C13",
+"C14",
+"C15",
+"C16",
+"C17",
+"C18",
+"C19",
+"C20",
+"C21",
+"C22",
+"C23",
+"C24",
+"C25",
+"C26",
+"C27",
+"C28",
+"C29",
+"C30",
+"C31",
+"C32"
+]
+},
+{
+"key": "tiktok_2020_2021_1",
+"set": "tiktok",
+"old_version": "2020",
+"new_version": "2021",
+"kind": "same",
+"old_categories": [
+"Minor safety"
+],
+"new_categories": [
+"Minor safety"
+],
+"order": "2",
+"change_ids": [
+"C1"
+]
+},
+{
+"key": "tiktok_2021_2022_1",
+"set": "tiktok",
+"old_version": "2021",
+"new_version": "2022",
+"kind": "same",
+"old_categories": [
+"Introduction"
+],
+"new_categories": [
+"Introduction"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4",
+"C5",
+"C6",
+"C7",
+"C8",
+"C9",
+"C10",
+"C11",
+"C12",
+"C13",
+"C14",
+"C15",
+"C16",
+"C17",
+"C18",
+"C19",
+"C20"
+]
+},
+{
+"key": "tiktok_2021_2022_10",
+"set": "tiktok",
+"old_version": "2021",
+"new_version": "2022",
+"kind": "same",
+"old_categories": [
+"Violent and graphic content"
+],
+"new_categories": [
+"Violent and graphic content"
+],
+"order": "2",
+"change_ids": [
+"C1",
+"C2",
+"C3",
+"C4"
+]
+},
+{
 "key": "tiktok_2022_2023_2",
 "set": "tiktok",
 "old_version": "2022",
@@ -2364,6 +2494,7 @@
 "Regulated Goods and Commercial Activities",
 "Privacy and Security"
 ],
+"order": "2",
 "change_ids": [
 "C1",
 "C2",
@@ -2472,6 +2603,7 @@
 "new_categories": [
 "Integrity and Authenticity"
 ],
+"order": "2",
 "change_ids": [
 "C1",
 "C2",
@@ -2510,51 +2642,6 @@
 ]
 },
 {
-"key": "tiktok_2022_2023_6",
-"set": "tiktok",
-"old_version": "2022",
-"new_version": "2023",
-"kind": "new",
-"old_categories": [],
-"new_categories": [
-"Accounts and Features"
-],
-"change_ids": [
-"C1",
-"C2",
-"C3",
-"C4",
-"C5",
-"C6",
-"C7",
-"C8",
-"C9",
-"C10",
-"C11",
-"C12",
-"C13",
-"C14",
-"C15",
-"C16",
-"C17",
-"C18",
-"C19",
-"C20",
-"C21",
-"C22",
-"C23",
-"C24",
-"C25",
-"C26",
-"C27",
-"C28",
-"C29",
-"C30",
-"C31",
-"C32"
-]
-},
-{
 "key": "tiktok_2023_2024_8",
 "set": "tiktok",
 "old_version": "2023",
@@ -2566,6 +2653,7 @@
 "new_categories": [
 "Regulated Goods and Commercial Activities"
 ],
+"order": "2",
 "change_ids": [
 "C1",
 "C2",
@@ -2606,6 +2694,7 @@
 "new_categories": [
 "Enforcement"
 ],
+"order": "2",
 "change_ids": [
 "C1",
 "C2",
@@ -2635,6 +2724,7 @@
 "new_categories": [
 "Youth Safety and Well-Being"
 ],
+"order": "2",
 "change_ids": [
 "C1",
 "C2",
@@ -2684,6 +2774,7 @@
 "new_categories": [
 "Sensitive and Mature Themes"
 ],
+"order": "2",
 "change_ids": [
 "C1",
 "C2",
@@ -2739,6 +2830,7 @@
 "new_categories": [
 "Accounts and Features"
 ],
+"order": "2",
 "change_ids": [
 "C1",
 "C2",
