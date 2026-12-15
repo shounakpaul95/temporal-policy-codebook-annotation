@@ -23,6 +23,12 @@ h2{margin:0 0 2px;font-size:20px}.tag{display:inline-block;background:var(--accb
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0}
 .card h3{margin:0 0 8px;font-size:15px}.fld{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}.fld b{width:128px;flex:none}
 .guide hr,#guide hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.mbox{border:1px solid #e0b252;border-left:5px solid #e0b252;background:#fff8e6;border-radius:6px;padding:8px 12px;margin:8px 0 12px}.mbox.sm{padding:5px 10px;margin:6px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pills{display:inline-flex;gap:6px;flex-wrap:wrap}.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:#6b7280}
+.p-order-0{background:#6b7280}.p-order-1{background:#2563eb}.p-order-2{background:#d97706}.p-order-3{background:#dc2626}.p-order-none{background:#9ca3af}
+.p-coverage-expands{background:#15803d}.p-coverage-narrows{background:#7c3aed}.p-coverage-mixed{background:#b45309}.p-coverage-none{background:#9ca3af}
+.p-restrictiveness-tighter{background:#b91c1c}.p-restrictiveness-looser{background:#0f766e}.p-restrictiveness-mixed{background:#b45309}.p-restrictiveness-none{background:#9ca3af}
+.opt.mk{box-shadow:0 0 0 2px #e0b252;position:relative}.opt.mk::after{content:"\25C6";color:#d97706;font-size:10px;margin-left:5px}.opt.sel.mk::after{color:#fff}
 .tabs{display:flex;gap:4px}.tab{border:1px solid var(--line);background:var(--card);border-radius:5px;padding:4px 12px;font-size:14px}.tab.on{background:var(--acc);color:#fff;border-color:var(--acc)}
 .opts{display:inline-flex;gap:5px;flex-wrap:wrap}.opt{border:1px solid var(--line);background:var(--card);border-radius:5px;padding:3px 11px;font-size:14px}.opt.sel{background:var(--acc);color:#fff;border-color:var(--acc)}
 .hint{font-size:12.5px;color:var(--warn);background:var(--warnbg);border-radius:4px;padding:2px 8px}
@@ -133,7 +139,9 @@ async function open(key,noHash){
   const mn=$('#main');mn.textContent='Loading...';let d;try{d=await detail(key)}catch(e){mn.textContent='Could not load this case. Reload the page.';return}
   if(cur!==key)return;render(d);window.scrollTo(0,0);mn.scrollTop=0;
 }
-function opts(kind,val,pick){const w=el('span','opts');for(const [v,l] of OPT[kind]){const b=el('button','opt'+(val===v?' sel':''),l);b.type='button';b.onclick=()=>{const nv=val===v?'':v;pick(nv);w.replaceWith(opts(kind,nv,pick))};w.append(b)}return w}
+function opts(kind,val,pick,mark){const w=el('span','opts');for(const [v,l] of OPT[kind]){const m=mark!==undefined&&mark!==null&&String(mark)===v;const b=el('button','opt'+(val===v?' sel':'')+(m?' mk':''),l);if(m)b.title="The model's answer";b.type='button';b.onclick=()=>{const nv=val===v?'':v;pick(nv);w.replaceWith(opts(kind,nv,pick,mark))};w.append(b)}return w}
+function pill(f,v){const t=v==='none'&&f==='order'?'no order':String(v);return el('span','pill p-'+f+'-'+v,(f==='order'?'Order ':'')+t)}
+function pills(vals,chg){const w=el('span','pills');const fs=['order','coverage','restrictiveness'];for(const f of fs){if(vals[f]===undefined||vals[f]===null)continue;const x=pill(f,vals[f]);if(f!=='order'&&chg)x.title=LAB[f];w.append(x)}return w}
 function hintOrder(key,box){const r=ANS[key]||{},m=Math.max(-1,...Object.values(r.changes||{}).filter(c=>!c.notReal&&c.order&&c.order!=='none').map(c=>+c.order));
   box.textContent='';if(r.order&&r.order!=='none'&&m>=0&&+r.order<m){box.append(el('span','hint','One of your changes has a higher order (' + m + ') than the whole category (' + r.order + '). The category order is normally the highest order of its changes.'))}}
 function render(d){
@@ -144,15 +152,16 @@ function render(d){
   const A=el('div','card');A.append(el('h3','','1. The category as a whole'));A.append(el('p','mut','Read all the changes below first, then judge the category.'));
   const hb=el('div');
   const rowsEl=[];
-  if(d.model){const M=el('div','card');M.style.background='var(--bg)';M.append(el('b','','The model\'s answer: '),document.createTextNode(CATF.map(f=>LAB[f]+' '+(d.model.label[f]==='none'&&f==='order'?'no order':d.model.label[f])).join(' · ')));
+  if(d.model){const M=el('div','mbox');const hd=el('div','mh');hd.append(el('b','',"The model's answer"),pills(d.model.label));M.append(hd);
     if(d.model.rationale)M.append(el('p','mut',d.model.rationale));
     const ag=el('button','opt','Accept the model\'s answer for all three');ag.type='button';ag.onclick=()=>{for(const f of CATF)record(key)[f]=String(d.model.label[f]);touch(key);render(d)};M.append(ag);A.append(M)}
-  for(const f of CATF){const row=el('div','fld');row.append(el('b','',LAB[f]));const pick=v=>{record(key)[f]=v;touch(key);hintOrder(key,hb)};row.append(opts(f,(ANS[key]||{})[f]||'',pick));A.append(row)}
+  for(const f of CATF){const row=el('div','fld');row.append(el('b','',LAB[f]));const pick=v=>{record(key)[f]=v;touch(key);hintOrder(key,hb)};row.append(opts(f,(ANS[key]||{})[f]||'',pick,d.model&&d.model.label[f]));A.append(row)}
   A.append(hb);hintOrder(key,hb);mn.append(A);
   // B. changes
   const B=el('div');B.append(el('h3','','2. Each change'),el('p','mut','For each change give the order of the group of changes it belongs to (or its own order if it stands alone), and what this change alone does to coverage and restrictiveness. A change has one direction. Tick "not a real change" for artefacts or errors of the list.'));
   for(const c of d.changes){const r=((ANS[key]||{}).changes||{})[c.id]||{};
-    const box=el('div','chg'+(r.notReal?' notreal':''));box.append(el('h4','',c.id));
+    const box=el('div','chg'+(r.notReal?' notreal':''));const h4=el('h4','',c.id);box.append(h4);
+    if(c.model){const mb=el('div','mbox sm');mb.append(el('b','',"Model: "),pills(c.model,true));const ac=el('button','opt','Accept');ac.type='button';ac.title="Take the model's values for this change";ac.onclick=()=>{for(const f of ['order','coverage','restrictiveness']){const rr=record(key);const cc=rr.changes[c.id]||(rr.changes[c.id]={});cc[f]=String(c.model[f])}touch(key);hintOrder(key,hb);fill()};mb.append(ac);box.append(mb)}
     const ba=el('div','ba'),b1=el('div'),b2=el('div');b1.append(el('div','l','Before'),document.createTextNode(c.before));b2.append(el('div','r','After'),document.createTextNode(c.after));ba.append(b1,b2);box.append(ba);
     const ev=el('details');ev.append(el('summary','','Lines the change refers to'));const two=el('div','two');
     for(const [t,list] of [['Old version',c.old],['New version',c.new]]){const x=el('div');x.append(el('b','mut',t));const e=el('div','ev');
@@ -161,7 +170,7 @@ function render(d){
     const upd=(f,v)=>{const rr=record(key);const cc=rr.changes[c.id]||(rr.changes[c.id]={});cc[f]=v;touch(key);hintOrder(key,hb)};
     const rows=[['order','order'],['coverage','chcoverage'],['restrictiveness','chrestrictiveness']];const holder=el('div');
     const fill=()=>{holder.textContent='';const cc=(((ANS[key]||{}).changes||{})[c.id])||{};
-      for(const [f,k] of rows){const row=el('div','fld');row.append(el('b','',LAB[f]));row.append(opts(k,cc[f]||'',v=>upd(f,v)));holder.append(row)}
+      for(const [f,k] of rows){const row=el('div','fld');row.append(el('b','',LAB[f]));row.append(opts(k,cc[f]||'',v=>upd(f,v),c.model&&c.model[f]));holder.append(row)}
       holder.style.display=cc.notReal?'none':''};
     box.append(holder);fill();
     const lab=el('label','chk');const cb=el('input');cb.type='checkbox';cb.checked=!!r.notReal;cb.onchange=()=>{upd('notReal',cb.checked);box.classList.toggle('notreal',cb.checked);fill()};lab.append(cb,document.createTextNode('This is not a real change'));box.append(lab);
