@@ -23,7 +23,7 @@ h2{margin:0 0 2px;font-size:20px}.tag{display:inline-block;background:var(--accb
 .card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:12px 0}
 .card h3{margin:0 0 8px;font-size:15px}.fld{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}.fld b{width:128px;flex:none}
 .guide hr,#guide hr{border:0;border-top:1px solid var(--line);margin:18px 0}
-.mbox{border:1px solid #e0b252;border-left:5px solid #e0b252;background:#fff8e6;border-radius:6px;padding:8px 12px;margin:8px 0 12px}.mbox.sm{padding:5px 10px;margin:6px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mbox{border:1px solid #e0b252;border-left:5px solid #e0b252;background:#fff8e6;border-radius:6px;padding:8px 12px;margin:8px 0 12px}.mbox,.mbox .mut{color:#3b2e0a}.mbox p{font-size:14px;line-height:1.5;margin:8px 0}.mbox.sm{padding:5px 10px;margin:6px 0;display:flex;align-items:center;gap:8px;flex-wrap:wrap}.mh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pills{display:inline-flex;gap:6px;flex-wrap:wrap}.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;color:#fff;background:#6b7280}
 .p-order-0{background:#6b7280}.p-order-1{background:#2563eb}.p-order-2{background:#d97706}.p-order-3{background:#dc2626}.p-order-none{background:#9ca3af}
 .p-coverage-expands{background:#15803d}.p-coverage-narrows{background:#7c3aed}.p-coverage-mixed{background:#b45309}.p-coverage-none{background:#9ca3af}
@@ -140,7 +140,7 @@ async function open(key,noHash){
   if(cur!==key)return;render(d);window.scrollTo(0,0);mn.scrollTop=0;
 }
 function opts(kind,val,pick,mark){const w=el('span','opts');for(const [v,l] of OPT[kind]){const m=mark!==undefined&&mark!==null&&String(mark)===v;const b=el('button','opt'+(val===v?' sel':'')+(m?' mk':''),l);if(m)b.title="The model's answer";b.type='button';b.onclick=()=>{const nv=val===v?'':v;pick(nv);w.replaceWith(opts(kind,nv,pick,mark))};w.append(b)}return w}
-function pill(f,v){const t=v==='none'&&f==='order'?'no order':String(v);return el('span','pill p-'+f+'-'+v,(f==='order'?'Order ':'')+t)}
+function pill(f,v){const t=v==='none'&&f==='order'?'no order':String(v);return el('span','pill p-'+f+'-'+v,({order:'Order',coverage:'Coverage',restrictiveness:'Restrictiveness'})[f]+': '+t)}
 function pills(vals,chg){const w=el('span','pills');const fs=['order','coverage','restrictiveness'];for(const f of fs){if(vals[f]===undefined||vals[f]===null)continue;const x=pill(f,vals[f]);if(f!=='order'&&chg)x.title=LAB[f];w.append(x)}return w}
 function hintOrder(key,box){const r=ANS[key]||{},m=Math.max(-1,...Object.values(r.changes||{}).filter(c=>!c.notReal&&c.order&&c.order!=='none').map(c=>+c.order));
   box.textContent='';if(r.order&&r.order!=='none'&&m>=0&&+r.order<m){box.append(el('span','hint','One of your changes has a higher order (' + m + ') than the whole category (' + r.order + '). The category order is normally the highest order of its changes.'))}}
